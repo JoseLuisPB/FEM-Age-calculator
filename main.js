@@ -28,9 +28,9 @@ function setData(){
   }
   
   if(areAllInputValuesAllowed() && isValidDate()){
-    totalDays.innerHTML = `${calculateDaysDifference()} days`;
-    totalMonths.innerHTML = `${calculateMonthsDifference()} months`;
-    totalYears.innerHTML = `${new Date().getFullYear() - yearInput.value} years`;
+    totalDays.innerHTML = `<span class="purple">${calculateDaysDifference()}</span class="purple"> days`;
+    totalMonths.innerHTML = `<span class="purple">${calculateMonthsDifference()}</span class="purple"> months`;
+    totalYears.innerHTML = `<span class="purple">${new Date().getFullYear() - yearInput.value}</span class="purple"> years`;
     return
   }
   resetDates();
