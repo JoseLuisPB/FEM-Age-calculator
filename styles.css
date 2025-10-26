@@ -32,14 +32,9 @@ body{
   height: 90vh;
   font-family: "poppins regular";
   background-color: whitesmoke;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  @media (max-width: 480px){
-    width: var(--mobile-width);
-    overflow-y: scroll;
-  } 
 }
 
 main{
@@ -51,14 +46,9 @@ main{
   border-radius: 0 0 10rem 0;
 }
 
-.label-style{
-  color: var(--grey500);
-  letter-spacing: 2px;
-}
-
 .inputs-layout{
   display: grid;
-  grid-template-columns: repeat(3, 135px) 60px;
+  grid-template-columns: repeat(3, 105px) 60px;
   gap: 1rem;
 
   @media (max-width: 480px){
@@ -70,22 +60,58 @@ main{
   display: flex;
   flex-direction: column;
 
+  .label-style{
+    color: var(--grey500);
+    letter-spacing: 5px;
+    font-weight: bolder;
+    font-size: 12px;
+  }
+
+  .label-error{
+    color: var(--red400);
+  }
+
   input{
     margin-top: 0.25rem;
-    padding: 0.5rem;
-    font-size: 24px;
+    padding: 0.75rem;
+    font-size: 20px;
+    font-weight: 600;
+    border: 1px solid var(--grey200);
+    border-radius: 0.5rem;
+    outline: none;
   }
-}
 
-.color::placeholder{
-  color: #828282;
-  font-weight: bolder;
-}
+  /* Removes spinner for input type */
+  input[type=number]::-webkit-inner-spin-button, 
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input:focus, input:focus-visible, input:focus-within{
+    border: 1px solid var(--purple500);
+    outline: none
+  }
 
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+  .placeholder-color::placeholder{
+    color: #828282;
+    font-weight: bolder;
+  }
+
+  .input-error{
+  border: 1px solid red;
+  }
+
+  .error{
+    display: block;
+    color: var(--red400);
+    margin-top: 0.25rem;
+    font-size: 9px;
+    font-style: italic;
+
+    @media (max-width: 480px){
+      font-size: 8px;
+    } 
+  }
 }
 
 .button-layout{
@@ -98,23 +124,14 @@ input[type=number]::-webkit-outer-spin-button {
     position: relative;
     margin-top: 3rem;
     justify-content: center;
-  } 
-}
-
-.button-layout:before { 
-  content:'';
-  width:100%;
-  border-bottom:var(--grey200) 1px solid;
-  display:inline-block;
-  vertical-align:middle;
-}
-
-.button-style{
+  }
+ 
+  .button-style{
   position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #9551f3;
+  background-color: #865ef5;
   border-radius: 2rem;
   height: 60px;
   width: 60px;
@@ -131,6 +148,16 @@ input[type=number]::-webkit-outer-spin-button {
 .button-style:hover{
   background-color: black;
 }
+}
+
+/* Creates the horizontal line */
+.button-layout:before { 
+  content:'';
+  width:100%;
+  border-bottom:var(--grey200) 1px solid;
+  display:inline-block;
+  vertical-align:middle;
+}
 
 .data-layout{
   display: flex;
@@ -140,16 +167,29 @@ input[type=number]::-webkit-outer-spin-button {
   font-size: 3.75rem;
   line-height: 4rem;
   font-family: "poppins bold italic";
-}
-.purple{
-  color: var(--purple500)
+
+  .number-output{
+    color: var(--purple500);
+    letter-spacing: 5px;
+  }
 }
 
 .attribution { 
   margin-top: 1.5rem;
   font-size: 12px; 
-  text-align: center; 
+  text-align: center;
+
+  a { 
+    color: hsl(228, 45%, 44%); 
+  }
+
+  @media (max-width: 480px){
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }  
 }
-.attribution a { 
-  color: hsl(228, 45%, 44%); 
+
+.hide-element{
+  display: none;
 }
