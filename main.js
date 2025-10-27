@@ -129,8 +129,8 @@ function isValidYear(){
 } 
 
 function isValidDate(){
-  let today = new Date().setHours(0,0,0,0);
-  let inputDate = new Date(+yearInput.value, +monthInput.value - 1, +dayInput.value).setHours(0,0,0,0);
+  const today = new Date().setHours(0,0,0,0);
+  const inputDate = new Date(+yearInput.value, +monthInput.value - 1, +dayInput.value).setHours(0,0,0,0);
 
   return inputDate <= today;
 }
